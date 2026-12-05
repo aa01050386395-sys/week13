@@ -1,0 +1,148 @@
+.kiosk {
+  position:relative; min-height:100svh; overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(165,138,103,.08) 0 1px, transparent 2px),
+    linear-gradient(135deg, rgba(255,255,255,.24), transparent 45%), var(--ivory);
+  background-size:9px 9px,auto,auto;
+}
+.kiosk::before,.kiosk::after {
+  content:""; position:absolute; z-index:0; pointer-events:none; width:220px; height:220px;
+  border:1px solid rgba(165,138,103,.22); border-radius:50%;
+}
+.kiosk::before { left:-112px; top:-112px; box-shadow:0 0 0 12px var(--ivory),0 0 0 13px rgba(165,138,103,.18); }
+.kiosk::after { right:-112px; bottom:-112px; box-shadow:0 0 0 12px var(--ivory),0 0 0 13px rgba(165,138,103,.18); }
+.frame { position:absolute; inset:18px; z-index:5; pointer-events:none; border:1px solid rgba(165,138,103,.55); }
+.frame::before { content:""; position:absolute; inset:5px; border:1px solid rgba(165,138,103,.24); }
+
+.welcome { display:grid; place-items:center; text-align:center; padding:70px 40px 48px; }
+.welcome-inner { position:relative; z-index:2; width:min(720px,80vw); }
+.brand-row { display:flex; align-items:center; justify-content:center; }
+.symbol { color:var(--gold); font-size:23px; letter-spacing:6px; }
+.brand-name { margin:8px 0 4px; font-family:"Cormorant Garamond",serif; font-size:64px; line-height:.95; letter-spacing:7px; font-weight:600; }
+.brand-sub { margin:0; color:var(--gold); font-family:"Cormorant Garamond",serif; font-size:21px; letter-spacing:5px; }
+.gold-line { width:330px; height:1px; margin:24px auto 27px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.welcome h1 { margin:0 0 10px; font-size:29px; font-weight:500; }
+.welcome-copy { max-width:520px; margin:0 auto 42px; color:#745F55; line-height:1.8; }
+.primary {
+  min-width:280px; height:62px; border:1px solid var(--gold); border-radius:2px;
+  background:var(--espresso); color:var(--white); font-size:17px; letter-spacing:.5px;
+  box-shadow:inset 0 0 0 5px var(--espresso), inset 0 0 0 6px rgba(165,138,103,.7);
+  transition:.2s;
+}
+.primary:hover { background:var(--gold); }
+.primary:disabled { opacity:.45; cursor:not-allowed; }
+
+.topbar { position:relative; z-index:2; height:118px; display:grid; grid-template-columns:220px 1fr 220px; align-items:center; padding:0 54px; border-bottom:1px solid rgba(165,138,103,.45); }
+.mini-brand { text-align:left; }
+.mini-brand strong { display:block; font-family:"Cormorant Garamond",serif; font-size:20px; letter-spacing:2px; }
+.mini-brand span { color:var(--gold); font-size:10px; letter-spacing:3px; }
+.top-title { text-align:center; }
+.top-title h2 { margin:0; font-family:"Cormorant Garamond",serif; font-size:32px; letter-spacing:4px; }
+.top-title p { margin:4px 0 0; font-size:12px; }
+.top-actions { display:flex; justify-content:flex-end; gap:8px; }
+.icon-btn { width:44px; height:44px; border:1px solid rgba(165,138,103,.55); background:transparent; border-radius:50%; }
+.progress { position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); display:flex; align-items:center; background:var(--ivory); }
+.progress span { width:9px; height:9px; margin:0 7px; border:1px solid var(--gold); border-radius:50%; }
+.progress span.active { background:var(--espresso); border-color:var(--espresso); }
+
+.menu-screen,.detail-screen,.cart-screen { height:100svh; }
+.menu-body { position:relative; z-index:2; height:calc(100svh - 118px); display:flex; flex-direction:column; padding:24px 54px 20px; }
+.tabs { display:flex; justify-content:center; gap:8px; margin-bottom:18px; }
+.tab { min-width:134px; height:50px; border:1px solid var(--gold); background:rgba(250,247,241,.45); border-radius:2px; }
+.tab small { display:block; font-family:"Cormorant Garamond",serif; font-size:10px; letter-spacing:1px; }
+.tab.active { background:var(--espresso); color:var(--white); }
+.product-grid { min-height:0; flex:1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; overflow:auto; padding:2px 1px 10px; }
+.product-card { height:100%; min-height:300px; max-height:430px; border:1px solid rgba(165,138,103,.38); background:var(--white); text-align:left; padding:8px 8px 13px; transition:.18s; }
+.product-card:hover { transform:translateY(-3px); border-color:var(--gold); box-shadow:0 10px 25px rgba(73,53,45,.10); }
+.product-card img { display:block; width:100%; height:215px; object-fit:cover; background:var(--cream); }
+.card-info { padding:11px 8px 0; }
+.card-info h3 { margin:0 0 2px; font-family:"Cormorant Garamond",serif; font-size:19px; letter-spacing:.5px; }
+.card-info .kr { font-size:12px; color:#78665c; }
+.card-info p { margin:7px 0 8px; height:32px; overflow:hidden; font-size:11px; line-height:1.5; color:#806F65; }
+.price { font-family:"Cormorant Garamond",serif; font-size:20px; font-weight:600; color:var(--espresso); }
+.market-today { flex-shrink:0; display:grid; grid-template-columns:minmax(210px,.38fr) 1fr; align-items:center; gap:22px; margin-top:10px; padding:13px 20px; border:1px solid rgba(165,138,103,.48); background:rgba(250,247,241,.82); }
+.market-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.market-kicker { color:var(--gold); font-family:"Cormorant Garamond",serif; font-size:10px; letter-spacing:1.5px; }
+.market-heading h2 { margin:2px 0 0; font-family:"Cormorant Garamond",serif; font-size:24px; letter-spacing:1px; }
+.market-refresh { width:34px; height:34px; border:1px solid var(--champagne); border-radius:50%; background:transparent; font-size:20px; line-height:1; }
+.market-refresh:disabled { opacity:.5; cursor:wait; }
+.market-quotes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.market-quote { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:8px 14px; border-left:1px solid var(--champagne); }
+.market-company,.market-price { display:flex; flex-direction:column; gap:2px; }
+.market-company strong { font-family:"Cormorant Garamond",serif; font-size:18px; letter-spacing:1px; }
+.market-company span { color:#806F65; font-size:10px; }
+.market-price { align-items:flex-end; white-space:nowrap; }
+.market-price strong { font-family:"Cormorant Garamond",serif; font-size:20px; }
+.market-change { font-size:11px; }
+.market-change.up { color:#54704D; }
+.market-change.down { color:#A34E43; }
+.market-message { grid-column:2; margin:0; color:#806F65; font-size:12px; }
+.market-error { color:#9B4339; }
+.menu-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.back-btn { border:0; background:transparent; padding:12px 4px; font-size:13px; }
+.cart-btn { min-width:190px; height:48px; border:1px solid var(--gold); background:var(--espresso); color:var(--white); }
+.cart-count { display:inline-grid; width:23px; height:23px; place-items:center; margin-left:8px; border-radius:50%; background:var(--gold); color:white; font-size:12px; }
+
+.detail-body { position:relative; z-index:2; height:calc(100svh - 118px); display:grid; grid-template-columns:48% 52%; padding:30px 54px 24px; gap:34px; }
+.detail-photo { min-height:0; border:1px solid rgba(165,138,103,.35); padding:8px; background:var(--white); }
+.detail-photo img { width:100%; height:100%; object-fit:cover; }
+.detail-panel { min-height:0; overflow:auto; padding:12px 8px 0 0; }
+.detail-panel h1 { margin:0; font-family:"Cormorant Garamond",serif; font-size:38px; }
+.kr-name { display:block; margin:3px 0 12px; color:#806F65; }
+.description { line-height:1.8; font-size:13px; }
+.option-section { margin-top:18px; }
+.option-section h3 { margin:0 0 8px; font-size:13px; letter-spacing:.5px; }
+.options { display:flex; gap:8px; }
+.option { min-width:92px; height:42px; border:1px solid var(--champagne); background:var(--cream); border-radius:2px; }
+.option.active { border:2px solid var(--gold); background:var(--espresso); color:var(--white); }
+.quantity { display:flex; align-items:center; width:max-content; border:1px solid var(--champagne); }
+.quantity button { width:42px; height:42px; border:0; background:var(--cream); }
+.quantity span { width:48px; text-align:center; }
+.detail-footer { position:sticky; bottom:-24px; display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding:14px 0 10px; background:var(--ivory); }
+.detail-total { font-family:"Cormorant Garamond",serif; font-size:28px; font-weight:600; }
+.detail-add { min-width:210px; height:56px; margin-left:18px; }
+
+.cart-body { position:relative; z-index:2; height:calc(100svh - 118px); display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.45fr); gap:28px; padding:32px 54px; }
+.cart-list { min-height:0; overflow:auto; border-top:1px solid rgba(165,138,103,.5); }
+.cart-item { display:grid; grid-template-columns:92px 1fr auto; align-items:center; gap:16px; min-height:116px; border-bottom:1px solid rgba(165,138,103,.28); }
+.cart-item img { width:92px; height:82px; object-fit:cover; }
+.cart-item h3 { margin:0; font-family:"Cormorant Garamond",serif; font-size:20px; }
+.cart-item h3 span { font-size:12px;color:#806F65; }
+.cart-item p { margin:3px 0; font-size:11px; color:#806F65; }
+.item-controls { display:flex; align-items:center; gap:10px; }
+.item-controls .quantity button,.item-controls .quantity span { height:34px; }
+.item-controls .quantity button { width:34px; }
+.remove { border:0; background:transparent; color:#92796A; }
+.empty-cart { display:grid; place-items:center; height:100%; color:#806F65; }
+.summary { height:max-content; border:1px solid rgba(165,138,103,.48); background:rgba(250,247,241,.55); padding:24px; }
+.summary h3 { margin:0 0 18px; font-family:"Cormorant Garamond",serif; font-size:24px; }
+.summary-row { display:flex; justify-content:space-between; margin:9px 0; font-size:13px; }
+.summary-total { margin:20px 0; padding-top:18px; border-top:1px solid rgba(165,138,103,.45); font-size:17px; }
+.summary-total strong { font-family:"Cormorant Garamond",serif; font-size:27px; }
+.summary-pay { width:100%; min-width:0; height:56px; }
+.summary-back { width:100%; margin-top:6px; }
+.payment-options { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 20px; }
+.payment-options .option { min-width:0; width:100%; }
+
+.complete { display:grid; place-items:center; text-align:center; padding:60px 30px; }
+.complete-inner { position:relative; z-index:2; max-width:620px; }
+.complete-name { margin:12px 0 4px; font-family:"Cormorant Garamond",serif; font-size:42px; letter-spacing:5px; }
+.complete h1 { margin:16px 0 8px; font-family:"Cormorant Garamond",serif; font-size:54px; letter-spacing:2px; }
+.order-no { display:inline-block; margin:18px 0 28px; padding:10px 24px; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
+.complete p { line-height:1.8; }
+
+@media (max-width:900px) {
+  .topbar { grid-template-columns:150px 1fr 150px; padding:0 30px; }
+  .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .market-today { grid-template-columns:180px 1fr; gap:12px; padding-inline:14px; }
+  .market-quotes { gap:4px; }
+  .market-quote { gap:6px; padding-inline:8px; }
+  .detail-body { grid-template-columns:44% 56%; padding-inline:30px; }
+  .cart-body { padding-inline:30px; }
+}
+@media (max-width:640px) {
+  .market-today { grid-template-columns:1fr; gap:10px; }
+  .market-message { grid-column:1; }
+  .market-quotes { grid-template-columns:1fr; }
+  .market-quote { border-left:0; border-top:1px solid var(--champagne); padding:9px 0 0; }
+}

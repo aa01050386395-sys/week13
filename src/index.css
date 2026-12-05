@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap');
+
+:root {
+  --ivory:#F3EBDD;
+  --cream:#E8DCCB;
+  --gold:#A58A67;
+  --champagne:#D6C2A5;
+  --brown:#49352D;
+  --espresso:#30231E;
+  --white:#FAF7F1;
+  font-family:"Noto Serif KR","Malgun Gothic",serif;
+  color:var(--brown);
+  background:var(--ivory);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+* { box-sizing:border-box; }
+html,body,#root { width:100%; min-height:100%; margin:0; }
+body { overflow-x:hidden; }
+button { font-family:inherit; color:inherit; cursor:pointer; }
